@@ -1,0 +1,340 @@
+@prefix : <http://example.org/archimate32#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/archimate32> a owl:Ontology ;
+    owl:versionInfo "0.1" ;
+    rdfs:label "ArchiMate 3.2 Generic Metamodel"@en, "ArchiMate 3.2 汎用メタモデル"@ja .
+
+:ActiveStructureElement a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Active Structure Element"@en, "能動構造要素"@ja ;
+    rdfs:subClassOf :StructureElement ;
+    skos:definition "Something that can carry out behavior. It is either an internal one, which does the work, or an interface, through which that work is offered to others."@en, "振る舞いを実行できるもの。実際に仕事をする内部能動構造要素と、その仕事を外部に差し出す窓口であるインターフェースの2種類がある。"@ja ;
+    skos:example "A bank (who acts) and its branch counter (where its services are reached)."@en, "銀行(動く主体)と、その支店窓口(サービスを受け取る場所)。"@ja .
+
+:BehaviorElement a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Behavior Element"@en, "振る舞い要素"@ja ;
+    rdfs:subClassOf :Element ;
+    skos:definition "Something that happens or is done in the enterprise. It is either internal behavior, a service offered to others, or an event."@en, "企業の中で起きること・行われること。内部の振る舞い、外部に提供するサービス、イベントの3種類がある。"@ja ;
+    skos:example "Handling a claim, offering a balance inquiry, and 'claim received' are behavior elements."@en, "保険金請求を処理する、残高照会を提供する、「請求を受け付けた」はいずれも振る舞い要素。"@ja .
+
+:Collaboration a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Collaboration"@en, "コラボレーション"@ja ;
+    rdfs:subClassOf :InternalActiveStructureElement,
+        [ a owl:Restriction ; owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ; owl:onClass :InternalActiveStructureElement ; owl:onProperty :aggregates ] ;
+    skos:definition "A team of two or more internal active structure elements that act together to carry out behavior none of them carries out alone."@en, "2つ以上の内部能動構造要素が組んだ体制。単独では行わない振る舞いを、協力して実行する。"@ja ;
+    skos:example "Sales and the credit department working together on a loan review; two application components that jointly settle a payment."@en, "営業部門と審査部門が共同で行う融資審査の体制。決済を共同で行う2つのアプリケーションコンポーネント。"@ja .
+
+:CompositeElement a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Composite Element"@en, "複合要素"@ja ;
+    rdfs:subClassOf :Element ;
+    skos:definition "An element built from other concepts, which may belong to different aspects or layers."@en, "他の概念を組み合わせて作る要素。組み合わせる概念は、異なるアスペクトやレイヤーに属していてもよい。"@ja ;
+    skos:example "A grouping, a location, a product (a bundle of services with a contract), a plateau (a stable state of the architecture)."@en, "グルーピング、ロケーション、プロダクト(サービスと契約の束)、プラトー(アーキテクチャの安定した一時点)。"@ja .
+
+:Element a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Element"@en, "要素"@ja ;
+    skos:definition "A thing drawn in a model. Elements are the nodes; relationships are the links between them."@en, "モデルに描く「もの」。要素が点で、関係がそれらを結ぶ線にあたる。"@ja ;
+    skos:example "A business actor, an application component, a business process, a data object, a goal."@en, "ビジネスアクター、アプリケーションコンポーネント、業務プロセス、データオブジェクト、ゴールなど。"@ja .
+
+:Event a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Event"@en, "イベント"@ja ;
+    rdfs:subClassOf :BehaviorElement ;
+    skos:definition "A change of state that occurs at a point in time."@en, "ある時点で起きる状態の変化。"@ja ;
+    skos:example "'Claim received', 'month end reached', 'payment failed': something that happens at a moment and may trigger behavior."@en, "「請求を受け付けた」「月末になった」「支払いが失敗した」: ある時点で起き、振る舞いを引き起こしうるもの。"@ja .
+
+:Function a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Function"@en, "ファンクション"@ja ;
+    rdfs:subClassOf :InternalBehaviorElement ;
+    skos:definition "Behavior grouped by what it needs, such as skills, resources or location, rather than by the order in which it is carried out. It is managed as one unit."@en, "実行の順番ではなく、必要な技能・資源・場所などでまとめた振る舞い。1つのまとまりとして管理される。"@ja ;
+    skos:example "'Credit management' or 'customer care': behavior grouped by the skills and resources it needs, not by the order of its steps."@en, "「与信管理」「顧客対応」: 手順の順番ではなく、必要な能力や資源でまとめた振る舞い。"@ja .
+
+:Grouping a owl:Class ;
+    rdfs:label "Grouping"@en, "グルーピング"@ja ;
+    rdfs:subClassOf :CompositeElement ;
+    skos:definition "A named bundle of concepts that share some characteristic."@en, "何らかの共通点を持つ概念を、1つの名前でまとめたもの。"@ja ;
+    skos:example "'Customer domain': the processes, applications and data objects that concern customers, gathered under one name."@en, "「顧客ドメイン」: 顧客に関するプロセス、アプリケーション、データオブジェクトを1つの名前でまとめたもの。"@ja .
+
+:Interaction a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Interaction"@en, "インタラクション"@ja ;
+    rdfs:subClassOf :InternalBehaviorElement ;
+    skos:definition "A piece of behavior that takes two or more internal active structure elements to carry out, typically those in a collaboration."@en, "2つ以上の内部能動構造要素がいなければ実行できない振る舞い。多くはコラボレーションが実行する。"@ja ;
+    skos:example "A joint loan review performed by the sales and credit departments together; neither can perform it alone."@en, "営業部門と審査部門が共同で行う融資レビュー。どちらか一方だけでは実行できない。"@ja .
+
+:Interface a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Interface"@en, "インターフェース"@ja ;
+    rdfs:subClassOf :ActiveStructureElement,
+        [ a owl:Restriction ; owl:allValuesFrom :InternalActiveStructureElement ; owl:onProperty :serves ],
+        [ a owl:Restriction ; owl:allValuesFrom :Service ; owl:onProperty :assignedTo ] ;
+    skos:altLabel "External Active Structure Element"@en, "外部能動構造要素"@ja ;
+    skos:definition "The place where others reach a service."@en, "外部がサービスを利用するための窓口。"@ja ;
+    skos:example "A branch counter, a call center or a web site (business interface); a REST API or a screen (application interface); a network port (technology interface). The same service can be offered through several interfaces."@en, "支店窓口、コールセンター、Webサイト(ビジネスインターフェース)。REST APIや画面(アプリケーションインターフェース)。ネットワークのポート(テクノロジーインターフェース)。同じサービスを複数のインターフェースから提供できる。"@ja .
+
+:InternalActiveStructureElement a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Internal Active Structure Element"@en, "内部能動構造要素"@ja ;
+    rdfs:subClassOf :ActiveStructureElement,
+        [ a owl:Restriction ; owl:allValuesFrom [ a owl:Class ; owl:unionOf ( :InternalBehaviorElement :Stakeholder ) ] ; owl:onProperty :assignedTo ] ;
+    skos:definition "An actor in the broad sense: a person, organization unit, system or device that does the work."@en, "広い意味での担い手。仕事を実際に行う人・組織・システム・機器。"@ja ;
+    skos:example "Business layer: a business actor or role, such as a claims handler. Application layer: an application component, such as a policy administration system. Technology layer: a node or device, such as a database server."@en, "ビジネス層ではビジネスアクターやロール(保険金査定担当者)。アプリケーション層ではアプリケーションコンポーネント(契約管理システム)。テクノロジー層ではノードやデバイス(データベースサーバー)。"@ja .
+
+:InternalBehaviorElement a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Internal Behavior Element"@en, "内部振る舞い要素"@ja ;
+    rdfs:subClassOf :BehaviorElement ;
+    skos:definition "Work carried out inside, by one or more active structure elements, and not visible to those who only use the result."@en, "1つ以上の能動構造要素が内部で行う仕事。結果を利用するだけの側からは見えない。"@ja ;
+    skos:example "The steps a bank carries out to open an account: identity check, screening, account creation. The customer sees only the service, not these steps."@en, "口座開設のために銀行内部で行う手順(本人確認、審査、口座作成)。利用者に見えるのはサービスだけで、この手順は見えない。"@ja .
+
+:Junction a owl:Class ;
+    rdfs:label "Junction"@en, "ジャンクション"@ja ;
+    rdfs:subClassOf :RelationshipConnector ;
+    skos:definition "A point where several relationships of the same type meet. An and junction means all of them apply; an or junction means at least one does."@en, "同じ種類の関係が複数集まる点。and はすべてが成り立つこと、or は少なくとも1つが成り立つことを表す。"@ja ;
+    skos:example "An and junction: 'Warehouse' and 'Carrier' together realize the 'Home Delivery' service. An or junction: 'Check Stock' triggers either 'Ship Order' or 'Backorder Item'."@en, "andジャンクション: 「倉庫」と「配送業者」がそろって「宅配」サービスを実現する。orジャンクション: 「在庫を確認する」が「出荷する」か「取り寄せる」のどちらかをトリガーする。"@ja .
+
+:Location a owl:Class ;
+    rdfs:label "Location"@en, "ロケーション"@ja ;
+    rdfs:subClassOf :CompositeElement,
+        [ a owl:Restriction ; owl:allValuesFrom [ a owl:Class ; owl:unionOf ( :StructureElement :BehaviorElement :CompositeElement ) ] ; owl:onProperty :aggregates ] ;
+    skos:definition "A place, physical or conceptual, where structure elements sit or behavior is carried out."@en, "構造要素が置かれる場所、または振る舞いが行われる場所。物理的な場所でも概念上の場所でもよい。"@ja ;
+    skos:example "'Tokyo head office' aggregating the departments that sit there; 'Osaka data center' aggregating the servers it houses."@en, "「東京本社」がそこにある部署を集約する。「大阪データセンター」がそこに置かれたサーバーを集約する。"@ja .
+
+:MotivationElement a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Motivation Element"@en, "動機付け要素"@ja ;
+    rdfs:subClassOf :Element ;
+    skos:definition "A reason why the architecture is the way it is: who cares about it, what drives it, and what it must achieve."@en, "アーキテクチャがその形である理由を表す要素。誰が関心を持ち、何に動かされ、何を達成すべきか。"@ja ;
+    skos:example "A stakeholder (the CFO), a driver (rising cost), a goal (cut processing time by half), a requirement (claims are registered online)."@en, "ステークホルダー(CFO)、ドライバー(コストの上昇)、ゴール(処理時間を半分にする)、要件(請求はオンラインで受け付ける)。"@ja .
+
+:PassiveStructureElement a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Passive Structure Element"@en, "受動構造要素"@ja ;
+    rdfs:subClassOf :StructureElement ;
+    skos:definition "A thing that behavior is performed on; it does not act by itself."@en, "振る舞いの対象になるもの。自分からは動かない。"@ja ;
+    skos:example "A contract or an invoice (business object), a customer record (data object), a database file or a physical document (artifact, material)."@en, "契約や請求書(ビジネスオブジェクト)、顧客レコード(データオブジェクト)、データベースファイルや紙の書類(アーティファクト、マテリアル)。"@ja .
+
+:Process a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Process"@en, "プロセス"@ja ;
+    rdfs:subClassOf :InternalBehaviorElement ;
+    skos:definition "A series of steps carried out in order to produce a particular result."@en, "決まった結果を出すために、順に行われる一連の手順。"@ja ;
+    skos:example "'Handle claim': register, assess, pay — a flow with a start and a result."@en, "「保険金請求を処理する」: 受付→査定→支払いという、始まりと結果のある流れ。"@ja .
+
+:RelationshipConnector a owl:Class ;
+    owl:disjointWith :Element ;
+    rdfs:label "Relationship Connector"@en, "関係コネクタ"@ja ;
+    skos:definition "A node that joins relationships together. It is neither an element nor a relationship."@en, "関係どうしをつなぐ節点。要素でも関係でもない。"@ja ;
+    skos:example "A junction."@en, "ジャンクション。"@ja .
+
+:Service a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Service"@en, "サービス"@ja ;
+    rdfs:subClassOf :BehaviorElement,
+        [ a owl:Restriction ; owl:allValuesFrom :InternalBehaviorElement ; owl:onProperty :serves ] ;
+    skos:altLabel "External Behavior Element"@en, "外部振る舞い要素"@ja ;
+    skos:definition "A defined piece of behavior offered to others, hiding how it is carried out."@en, "決められた形で外部に提供される振る舞い。内部でどう実行されるかは見せない。"@ja ;
+    skos:example "'Account opening' as the customer sees it; 'balance inquiry' offered by an application; 'data storage' offered by a platform."@en, "利用者から見た「口座開設」。アプリケーションが提供する「残高照会」。基盤が提供する「データ保存」。"@ja .
+
+:Stakeholder a owl:Class ;
+    rdfs:label "Stakeholder"@en, "ステークホルダー"@ja ;
+    rdfs:subClassOf :MotivationElement ;
+    skos:definition "A person, team or organization, seen in the role of someone whose interests are affected by the architecture."@en, "アーキテクチャによって利害が左右される立場としての、個人・チーム・組織。"@ja ;
+    skos:example "A hospital director, a patients' association, a regulator, the IT operations team."@en, "病院長、患者会、監督官庁、IT運用チーム。"@ja .
+
+:StructureElement a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Structure Element"@en, "構造要素"@ja ;
+    rdfs:subClassOf :Element ;
+    skos:definition "A thing that exists in the enterprise, as opposed to something that happens. It either performs behavior (active) or has behavior performed on it (passive)."@en, "企業の中に「ある」もの(「起きる」ことではない)。振る舞いを行う能動構造要素と、振る舞いの対象になる受動構造要素に分かれる。"@ja ;
+    skos:example "A department, a server and a contract are all structure elements; 'approve the loan' is not."@en, "部署、サーバー、契約書はいずれも構造要素。「融資を承認する」は構造要素ではない。"@ja .
+
+:accessedBy a owl:ObjectProperty ;
+    rdfs:label "accessed by"@en, "アクセスされる"@ja ;
+    rdfs:subPropertyOf :dependencyRelationship .
+
+:accesses a owl:ObjectProperty ;
+    owl:inverseOf :accessedBy ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :BehaviorElement :ActiveStructureElement ) ] ;
+    rdfs:label "accesses"@en, "アクセスする"@ja ;
+    rdfs:range :PassiveStructureElement ;
+    rdfs:subPropertyOf :dependencyRelationship ;
+    skos:definition "Behavior or an active structure element reads, writes or otherwise uses a passive structure element. The property always points at the passive structure element."@en, "振る舞い要素や能動構造要素が、受動構造要素を読む・書く・使う。プロパティの向きは常に受動構造要素へ向かう。"@ja ;
+    skos:example "The 'Register Order' process writes the 'Order' business object; the 'Pick Items' process reads it."@en, "プロセス「注文を登録する」はビジネスオブジェクト「注文」を書き、「商品をピッキングする」はそれを読む。"@ja .
+
+:aggregatedIn a owl:ObjectProperty ;
+    rdfs:label "aggregated in"@en, "集約される"@ja ;
+    rdfs:subPropertyOf :structuralRelationship .
+
+:aggregates a owl:ObjectProperty ;
+    owl:inverseOf :aggregatedIn ;
+    rdfs:label "aggregates"@en, "集約する"@ja ;
+    rdfs:subPropertyOf :structuralRelationship ;
+    skos:definition "A whole gathers parts that can also exist without it."@en, "全体が部分をまとめる。部分は全体がなくても存在できる。"@ja ;
+    skos:example "A 'Patient Record' aggregates a 'Prescription' and a 'Lab Result'."@en, "「診療記録」は「処方」と「検査結果」を集約する。"@ja .
+
+:assignedTo a owl:ObjectProperty ;
+    owl:inverseOf :hasAssigned ;
+    rdfs:domain :ActiveStructureElement ;
+    rdfs:label "assigned to"@en, "割り当てられる"@ja ;
+    rdfs:range :InternalBehaviorElement_or_Service_or_Stakeholder ;
+    rdfs:subPropertyOf :structuralRelationship ;
+    skos:definition "Says who or what is responsible for, performs, stores or runs something."@en, "誰が(何が)それを担当・実行・保管・稼働させるかを表す。"@ja ;
+    skos:example "The 'Inventory' application component is assigned to the 'Stock Calculation' application function; the 'Booking API' is assigned to the 'Reservation Service'."@en, "アプリケーションコンポーネント「在庫管理」は機能「在庫計算」に割り当てられる。「予約API」は「予約サービス」に割り当てられる。"@ja .
+
+:associatedFrom a owl:ObjectProperty ;
+    rdfs:label "associated from"@en, "関連される(向きあり)"@ja ;
+    rdfs:subPropertyOf :associatedWith .
+
+:associatedTo a owl:ObjectProperty ;
+    owl:inverseOf :associatedFrom ;
+    rdfs:label "associated to"@en, "関連する(向きあり)"@ja ;
+    rdfs:subPropertyOf :associatedWith .
+
+:associatedWith a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "associated with"@en, "関連する"@ja ;
+    rdfs:subPropertyOf :dependencyRelationship ;
+    skos:definition "A link whose meaning is left open, for cases no other relationship covers. Allowed between any two elements and undirected by default."@en, "意味を特定しないつながり。他の関係では表せない場合に使う。どの2要素の間にも引け、既定では向きがない。"@ja ;
+    skos:example "A 'Warranty' is associated with the 'Product' it covers."@en, "「保証書」は、対象の「製品」と関連する。"@ja .
+
+:composedIn a owl:ObjectProperty ;
+    rdfs:label "composed in"@en, "合成される"@ja ;
+    rdfs:subPropertyOf :structuralRelationship .
+
+:composedOf a owl:ObjectProperty ;
+    owl:inverseOf :composedIn ;
+    rdfs:label "composed of"@en, "合成する"@ja ;
+    rdfs:subPropertyOf :structuralRelationship ;
+    skos:definition "A whole consists of parts that cannot exist without it."@en, "全体が部分から成る。全体がなくなれば部分もなくなる。"@ja ;
+    skos:example "The 'Order Fulfilment' business function is composed of 'Picking', 'Packing' and 'Shipping'."@en, "業務機能「受注出荷」は「ピッキング」「梱包」「出荷」から成る。"@ja .
+
+:dependencyRelationship a owl:ObjectProperty ;
+    rdfs:label "dependency relationship"@en, "依存関係"@ja ;
+    rdfs:subPropertyOf :relatedTo ;
+    skos:definition "Relationships that say one element supports or is used by another: serving, access, influence and association."@en, "ある要素が別の要素を支える・使うことを表す関係。サービス提供・アクセス・影響・関連。"@ja .
+
+:dynamicRelationship a owl:ObjectProperty ;
+    rdfs:label "dynamic relationship"@en, "動的関係"@ja ;
+    rdfs:subPropertyOf :relatedTo ;
+    skos:definition "Relationships that order behavior in time: triggering and flow."@en, "振る舞いの時間的なつながりを表す関係。トリガーとフロー。"@ja .
+
+:flowsFrom a owl:ObjectProperty ;
+    rdfs:label "flows from"@en, "フローを受ける"@ja ;
+    rdfs:subPropertyOf :dynamicRelationship .
+
+:flowsTo a owl:ObjectProperty ;
+    owl:inverseOf :flowsFrom ;
+    rdfs:domain :BehaviorElement ;
+    rdfs:label "flows to"@en, "フローする"@ja ;
+    rdfs:range :BehaviorElement ;
+    rdfs:subPropertyOf :dynamicRelationship ;
+    skos:definition "Something (information, goods, money) passes from one element to another. It does not say that one causes the other."@en, "情報・物・お金などが、ある要素から別の要素へ渡る。一方が他方を引き起こすことまでは意味しない。"@ja ;
+    skos:example "'Order Entry' passes confirmed orders to 'Warehouse Picking'; 'Demand Forecasting' sends forecasts to 'Purchasing'."@en, "「受注入力」は確定した注文を「倉庫ピッキング」に渡す。「需要予測」は予測を「購買」に渡す。"@ja .
+
+:hasAssigned a owl:ObjectProperty ;
+    rdfs:label "has assigned"@en, "割り当てを受ける"@ja ;
+    rdfs:subPropertyOf :structuralRelationship .
+
+:influencedBy a owl:ObjectProperty ;
+    rdfs:label "influenced by"@en, "影響される"@ja ;
+    rdfs:subPropertyOf :dependencyRelationship .
+
+:influences a owl:ObjectProperty ;
+    owl:inverseOf :influencedBy ;
+    rdfs:label "influences"@en, "影響する"@ja ;
+    rdfs:range :MotivationElement ;
+    rdfs:subPropertyOf :dependencyRelationship ;
+    skos:definition "An element makes a motivation element easier or harder to achieve. Weaker than realization; the direction and strength can be given as an attribute."@en, "ある要素が、動機付け要素の達成を助ける、または妨げる。実現より弱い寄与に使い、正負や強さは属性で示せる。"@ja ;
+    skos:example "The requirement 'Offer 24-hour Support' influences 'Improve Customer Satisfaction' positively and 'Keep Staffing Costs Flat' negatively."@en, "要件「24時間サポートを提供する」は「顧客満足度を上げる」に正の、「人件費を据え置く」に負の影響を与える。"@ja .
+
+:isAbstract a owl:AnnotationProperty ;
+    rdfs:label "is abstract"@en, "抽象要素"@ja .
+
+:otherRelationship a owl:ObjectProperty ;
+    rdfs:label "other relationship"@en, "その他の関係"@ja ;
+    rdfs:subPropertyOf :relatedTo ;
+    skos:definition "Relationships outside the structural, dependency and dynamic groups: specialization."@en, "構造・依存・動的のどれにも入らない関係。特化。"@ja .
+
+:realizedBy a owl:ObjectProperty ;
+    rdfs:label "realized by"@en, "実現される"@ja ;
+    rdfs:subPropertyOf :structuralRelationship .
+
+:realizes a owl:ObjectProperty ;
+    owl:inverseOf :realizedBy ;
+    rdfs:label "realizes"@en, "実現する"@ja ;
+    rdfs:subPropertyOf :structuralRelationship ;
+    skos:definition "A more concrete element brings a more abstract one into being or keeps it working."@en, "より具体的な要素が、より抽象的な要素を成り立たせる、または動かし続ける。"@ja ;
+    skos:example "The 'Shipment Tracking' application function realizes the 'Track Parcel' service; a 'Printed Receipt' realizes the 'Payment Record' business object."@en, "アプリケーション機能「配送追跡」は「荷物追跡」サービスを実現する。「紙の領収書」はビジネスオブジェクト「支払記録」を実現する。"@ja .
+
+:relatedTo a owl:ObjectProperty ;
+    rdfs:domain :Element ;
+    rdfs:label "related to"@en, "関係する"@ja ;
+    rdfs:range :Element .
+
+:servedBy a owl:ObjectProperty ;
+    rdfs:label "served by"@en, "サービスを受ける"@ja ;
+    rdfs:subPropertyOf :dependencyRelationship .
+
+:serves a owl:ObjectProperty ;
+    owl:inverseOf :servedBy ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :Service :Interface ) ] ;
+    rdfs:label "serves"@en, "サービスを提供する"@ja ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( :InternalBehaviorElement :InternalActiveStructureElement ) ] ;
+    rdfs:subPropertyOf :dependencyRelationship ;
+    skos:definition "An element makes its functionality available to another element."@en, "ある要素が、自分の機能を別の要素に使わせる。"@ja ;
+    skos:example "The 'Booking API' serves the 'Travel Agent'; the 'Reservation Service' serves the agent's 'Arrange Trip' business process."@en, "「予約API」は「旅行代理店」にサービスを提供する。「予約サービス」は代理店の業務プロセス「旅行を手配する」にサービスを提供する。"@ja .
+
+:specializedBy a owl:ObjectProperty ;
+    rdfs:label "specialized by"@en, "特化される"@ja ;
+    rdfs:subPropertyOf :otherRelationship .
+
+:specializes a owl:ObjectProperty, owl:TransitiveProperty ;
+    owl:inverseOf :specializedBy ;
+    rdfs:label "specializes"@en, "特化する"@ja ;
+    rdfs:subPropertyOf :otherRelationship ;
+    skos:definition "An element is a more specific kind of another element of the same type."@en, "ある要素が、同じ型の別の要素をより具体的にした種類である。"@ja ;
+    skos:example "'Ship Domestic Order' and 'Ship International Order' specialize the more generic 'Ship Order' business process."@en, "「国内向けに出荷する」「海外向けに出荷する」は、より一般的な業務プロセス「出荷する」を特化する。"@ja .
+
+:structuralRelationship a owl:ObjectProperty ;
+    rdfs:label "structural relationship"@en, "構造関係"@ja ;
+    rdfs:subPropertyOf :relatedTo ;
+    skos:definition "Relationships that say how concepts are put together: composition, aggregation, assignment and realization."@en, "概念がどう組み立てられているかを表す関係。合成・集約・割り当て・実現。"@ja .
+
+:triggeredBy a owl:ObjectProperty ;
+    rdfs:label "triggered by"@en, "トリガーされる"@ja ;
+    rdfs:subPropertyOf :dynamicRelationship .
+
+:triggers a owl:ObjectProperty ;
+    owl:inverseOf :triggeredBy ;
+    rdfs:domain :BehaviorElement ;
+    rdfs:label "triggers"@en, "トリガーする"@ja ;
+    rdfs:range :BehaviorElement ;
+    rdfs:subPropertyOf :dynamicRelationship ;
+    skos:definition "One element comes before another in time or causes it."@en, "ある要素が別の要素より先に起きる、またはそれを引き起こす。"@ja ;
+    skos:example "'Receive Order' triggers 'Check Stock'. An alarm going off triggers the evacuation."@en, "「注文を受け付ける」が「在庫を確認する」をトリガーする。警報が鳴ることが避難をトリガーする。"@ja .
+
+skos:altLabel a owl:AnnotationProperty .
+
+skos:definition a owl:AnnotationProperty .
+
+[ a owl:AllDisjointClasses ; owl:members ( :ActiveStructureElement :PassiveStructureElement ) ] .
+
+[ a owl:AllDisjointClasses ; owl:members ( :Grouping :Location ) ] .
+
+[ a owl:AllDisjointClasses ; owl:members ( :InternalActiveStructureElement :Interface ) ] .
+
+[ a owl:AllDisjointClasses ; owl:members ( :InternalBehaviorElement :Service :Event ) ] .
+
+[ a owl:AllDisjointClasses ; owl:members ( :Process :Function :Interaction ) ] .
+
+[ a owl:AllDisjointClasses ; owl:members ( :StructureElement :BehaviorElement :MotivationElement :CompositeElement ) ] .
+
+[ a owl:Class ; owl:unionOf ( :InternalBehaviorElement :Service ) ] .
