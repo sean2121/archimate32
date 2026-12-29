@@ -6,7 +6,7 @@
 
 <http://example.org/archimate32> a owl:Ontology ;
     owl:versionInfo "0.1" ;
-    rdfs:label "ArchiMate 3.2 Generic Metamodel"@en, "ArchiMate 3.2 汎用メタモデル"@ja .
+    rdfs:label "ArchiMate 3.2 Metamodel"@en, "ArchiMate 3.2 メタモデル"@ja .
 
 :ActiveStructureElement a owl:Class ;
     :isAbstract true ;
@@ -22,6 +22,90 @@
     skos:definition "Something that happens or is done in the enterprise. It is either internal behavior, a service offered to others, or an event."@en, "企業の中で起きること・行われること。内部の振る舞い、外部に提供するサービス、イベントの3種類がある。"@ja ;
     skos:example "Handling a claim, offering a balance inquiry, and 'claim received' are behavior elements."@en, "保険金請求を処理する、残高照会を提供する、「請求を受け付けた」はいずれも振る舞い要素。"@ja .
 
+:BusinessActor a owl:Class ;
+    rdfs:label "Business Actor"@en, "ビジネスアクター"@ja ;
+    rdfs:subClassOf :BusinessInternalActiveStructureElement ;
+    skos:definition "A person, department, company or other organizational entity that can act. It may be specific or generic, inside or outside the organization."@en, "行動できる人、部署、会社などの組織上の実体。特定の誰かでも一般的な類型でもよく、組織の内外を問わない。"@ja ;
+    skos:example "'Sato' (a specific employee), 'Accounting Department', 'Customer'."@en, "「佐藤さん」(特定の社員)、「経理部」、「顧客」。"@ja .
+
+:BusinessCollaboration a owl:Class ;
+    rdfs:label "Business Collaboration"@en, "ビジネスコラボレーション"@ja ;
+    rdfs:subClassOf :BusinessInternalActiveStructureElement,
+        :Collaboration,
+        [ a owl:Restriction ; owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ; owl:onClass :BusinessInternalActiveStructureElement ; owl:onProperty :aggregates ] ;
+    skos:definition "Two or more actors, roles or collaborations that team up, possibly temporarily, for work none of them does alone."@en, "2つ以上のアクター、ロール、コラボレーションが組んだ体制。一時的なものでもよく、単独ではできない仕事のために組む。"@ja ;
+    skos:example "A selection committee formed by 'Procurement' and 'Finance' to choose a supplier."@en, "仕入先を選ぶために「購買」と「財務」で作る選定委員会。"@ja .
+
+:BusinessEvent a owl:Class ;
+    rdfs:label "Business Event"@en, "ビジネスイベント"@ja ;
+    rdfs:subClassOf :Event ;
+    skos:definition "Something that happens in the business at a moment in time, with no duration, and may start or interrupt work."@en, "業務の中である瞬間に起きる出来事。長さを持たず、仕事を始めさせたり中断させたりする。"@ja ;
+    skos:example "'Order received', 'Invoice overdue', 'First business day of the month'."@en, "「注文を受け付けた」「請求書の支払期限が過ぎた」「月初の営業日になった」。"@ja .
+
+:BusinessFunction a owl:Class ;
+    rdfs:label "Business Function"@en, "ビジネスファンクション"@ja ;
+    rdfs:subClassOf :BusinessInternalBehaviorElement,
+        :Function ;
+    skos:definition "Business work grouped by the skills, knowledge or resources it needs, and managed as one unit. One process usually passes through several functions."@en, "必要な技能・知識・資源でまとめ、1つのまとまりとして管理する業務。1つのプロセスはたいてい複数のファンクションを通る。"@ja ;
+    skos:example "'Customer support', 'Inventory control', 'Payroll'."@en, "「顧客サポート」「在庫管理」「給与計算」。"@ja .
+
+:BusinessInteraction a owl:Class ;
+    rdfs:label "Business Interaction"@en, "ビジネスインタラクション"@ja ;
+    rdfs:subClassOf :BusinessInternalBehaviorElement,
+        :Interaction ;
+    skos:definition "Business work that two or more actors or roles must do together, sharing the responsibility."@en, "2つ以上のアクターやロールが責任を分け合い、一緒に行わなければならない業務。"@ja ;
+    skos:example "'Negotiate supply contract', carried out jointly by the buyer and the legal counsel."@en, "「供給契約を交渉する」: 購買担当と法務担当が共同で行う。"@ja .
+
+:BusinessInterface a owl:Class ;
+    rdfs:label "Business Interface"@en, "ビジネスインターフェース"@ja ;
+    rdfs:subClassOf :Interface,
+        [ a owl:Restriction ; owl:allValuesFrom :BusinessService ; owl:onProperty :assignedTo ] ;
+    skos:definition "A channel through which business services are reached."@en, "ビジネスサービスを利用するための経路。"@ja ;
+    skos:example "A shop counter, a phone line, a web site. The same service can be offered through each of them."@en, "店頭の窓口、電話、Webサイト。同じサービスをそれぞれから提供できる。"@ja .
+
+:BusinessInternalActiveStructureElement a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Business Internal Active Structure Element"@en, "ビジネス内部能動構造要素"@ja ;
+    rdfs:subClassOf :InternalActiveStructureElement ;
+    skos:definition "A person or organizational entity that does business work: an actor, a role or a collaboration."@en, "業務を実際に行う人や組織上の実体。アクター、ロール、コラボレーションの3種類がある。"@ja .
+
+:BusinessInternalBehaviorElement a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Business Internal Behavior Element"@en, "ビジネス内部振る舞い要素"@ja ;
+    rdfs:subClassOf :InternalBehaviorElement ;
+    skos:definition "Work done inside the organization, described without reference to technology: a process, a function or an interaction."@en, "組織の内部で行われる仕事を、技術に依存しない形で表したもの。プロセス、ファンクション、インタラクションの3種類がある。"@ja .
+
+:BusinessObject a owl:Class ;
+    rdfs:label "Business Object"@en, "ビジネスオブジェクト"@ja ;
+    rdfs:subClassOf :BusinessPassiveStructureElement ;
+    skos:definition "A concept the business uses to think and talk about its domain. It usually stands for a type of thing, not one particular instance."@en, "業務がその領域について考え、語るときに使う概念。ふつうは特定の1件ではなく、ものの種類を表す。"@ja ;
+    skos:example "'Order', 'Customer', 'Invoice'."@en, "「注文」「顧客」「請求書」。"@ja .
+
+:BusinessPassiveStructureElement a owl:Class ;
+    :isAbstract true ;
+    rdfs:label "Business Passive Structure Element"@en, "ビジネス受動構造要素"@ja ;
+    rdfs:subClassOf :PassiveStructureElement ;
+    skos:definition "Something the business works on or talks about: a business object or a representation of one."@en, "業務が扱う対象、または業務の中で語られるもの。ビジネスオブジェクトとその表現がある。"@ja .
+
+:BusinessProcess a owl:Class ;
+    rdfs:label "Business Process"@en, "ビジネスプロセス"@ja ;
+    rdfs:subClassOf :BusinessInternalBehaviorElement,
+        :Process ;
+    skos:definition "A flow of business work with a clear start that leads to a result, such as a delivered product or service. Its detailed steps are left to a process language."@en, "始まりがはっきりしていて、製品やサービスの提供などの結果に至る業務の流れ。細かい手順はプロセス記述言語に任せる。"@ja ;
+    skos:example "'Fulfil order': receive, pick, pack, ship."@en, "「注文を出荷する」: 受付→ピッキング→梱包→出荷。"@ja .
+
+:BusinessRole a owl:Class ;
+    rdfs:label "Business Role"@en, "ビジネスロール"@ja ;
+    rdfs:subClassOf :BusinessInternalActiveStructureElement ;
+    skos:definition "A responsibility for a kind of work that an actor can take on. The role stays the same when the actor filling it changes."@en, "ある種の仕事に対する責任。アクターが引き受ける。担当するアクターが替わってもロールは変わらない。"@ja ;
+    skos:example "'Approver': this month the role is filled by the department head, next month by her deputy."@en, "「承認者」: 今月は部長が、来月は代理の課長が務める。"@ja .
+
+:BusinessService a owl:Class ;
+    rdfs:label "Business Service"@en, "ビジネスサービス"@ja ;
+    rdfs:subClassOf :Service ;
+    skos:definition "What an actor, role or collaboration offers to those around it, described by what it delivers and not by how it is done. It may face customers or support other parts of the organization."@en, "アクター、ロール、コラボレーションが周囲に提供するもの。どう行うかではなく、何が得られるかで表す。顧客向けのものも、組織内向けのものもある。"@ja ;
+    skos:example "'Home delivery' for customers; 'Recruitment support' for other departments."@en, "顧客向けの「宅配」。他部署向けの「採用支援」。"@ja .
+
 :Collaboration a owl:Class ;
     :isAbstract true ;
     rdfs:label "Collaboration"@en, "コラボレーション"@ja ;
@@ -36,6 +120,12 @@
     rdfs:subClassOf :Element ;
     skos:definition "An element built from other concepts, which may belong to different aspects or layers."@en, "他の概念を組み合わせて作る要素。組み合わせる概念は、異なるアスペクトやレイヤーに属していてもよい。"@ja ;
     skos:example "A grouping, a location, a product (a bundle of services with a contract), a plateau (a stable state of the architecture)."@en, "グルーピング、ロケーション、プロダクト(サービスと契約の束)、プラトー(アーキテクチャの安定した一時点)。"@ja .
+
+:Contract a owl:Class ;
+    rdfs:label "Contract"@en, "契約"@ja ;
+    rdfs:subClassOf :BusinessObject ;
+    skos:definition "An agreement, formal or informal, between a provider and a consumer about a product: what each side may expect and must do."@en, "提供者と利用者の間の、プロダクトについての取り決め。正式なものでも略式でもよく、互いに何を期待でき、何をしなければならないかを定める。"@ja ;
+    skos:example "A subscription agreement; a service level agreement promising a reply within one business day."@en, "定期購読の契約。1営業日以内の回答を約束するサービスレベル合意。"@ja .
 
 :Element a owl:Class ;
     :isAbstract true ;
@@ -84,7 +174,7 @@
     :isAbstract true ;
     rdfs:label "Internal Active Structure Element"@en, "内部能動構造要素"@ja ;
     rdfs:subClassOf :ActiveStructureElement,
-        [ a owl:Restriction ; owl:allValuesFrom [ a owl:Class ; owl:unionOf ( :InternalBehaviorElement :Stakeholder ) ] ; owl:onProperty :assignedTo ] ;
+        [ a owl:Restriction ; owl:allValuesFrom [ a owl:Class ; owl:unionOf ( :InternalBehaviorElement :Stakeholder :BusinessRole ) ] ; owl:onProperty :assignedTo ] ;
     skos:definition "An actor in the broad sense: a person, organization unit, system or device that does the work."@en, "広い意味での担い手。仕事を実際に行う人・組織・システム・機器。"@ja ;
     skos:example "Business layer: a business actor or role, such as a claims handler. Application layer: an application component, such as a policy administration system. Technology layer: a node or device, such as a database server."@en, "ビジネス層ではビジネスアクターやロール(保険金査定担当者)。アプリケーション層ではアプリケーションコンポーネント(契約管理システム)。テクノロジー層ではノードやデバイス(データベースサーバー)。"@ja .
 
@@ -129,11 +219,26 @@
     skos:definition "A series of steps carried out in order to produce a particular result."@en, "決まった結果を出すために、順に行われる一連の手順。"@ja ;
     skos:example "'Handle claim': register, assess, pay — a flow with a start and a result."@en, "「保険金請求を処理する」: 受付→査定→支払いという、始まりと結果のある流れ。"@ja .
 
+:Product a owl:Class ;
+    rdfs:label "Product"@en, "プロダクト"@ja ;
+    rdfs:subClassOf :CompositeElement,
+        [ a owl:Restriction ; owl:allValuesFrom [ a owl:Class ; owl:unionOf ( :Service :PassiveStructureElement :Product ) ] ; owl:onProperty :aggregates ],
+        [ a owl:Restriction ; owl:allValuesFrom [ a owl:Class ; owl:unionOf ( :Service :PassiveStructureElement :Product ) ] ; owl:onProperty :composedOf ] ;
+    skos:definition "A bundle of services and passive structure elements, together with a contract, offered to customers as one thing."@en, "サービスや受動構造要素を、契約とともに1つにまとめて顧客に提供するもの。"@ja ;
+    skos:example "'Mobile plan': a calling service, a data service and the subscription agreement, sold together."@en, "「携帯料金プラン」: 通話サービス、データ通信サービス、利用契約をまとめて売る。"@ja .
+
 :RelationshipConnector a owl:Class ;
     owl:disjointWith :Element ;
     rdfs:label "Relationship Connector"@en, "関係コネクタ"@ja ;
     skos:definition "A node that joins relationships together. It is neither an element nor a relationship."@en, "関係どうしをつなぐ節点。要素でも関係でもない。"@ja ;
     skos:example "A junction."@en, "ジャンクション。"@ja .
+
+:Representation a owl:Class ;
+    rdfs:label "Representation"@en, "表現"@ja ;
+    rdfs:subClassOf :BusinessPassiveStructureElement,
+        [ a owl:Restriction ; owl:allValuesFrom :BusinessObject ; owl:onProperty :realizes ] ;
+    skos:definition "A form in which the information of a business object can be perceived, such as a document or a message."@en, "ビジネスオブジェクトの情報を人が知覚できる形にしたもの。文書やメッセージなど。"@ja ;
+    skos:example "The business object 'Order' appears as a paper order form, a PDF confirmation and an e-mail notice."@en, "ビジネスオブジェクト「注文」は、紙の注文書、PDFの確認書、メールの通知として現れる。"@ja .
 
 :Service a owl:Class ;
     :isAbstract true ;
@@ -185,7 +290,7 @@
     owl:inverseOf :hasAssigned ;
     rdfs:domain :ActiveStructureElement ;
     rdfs:label "assigned to"@en, "割り当てられる"@ja ;
-    rdfs:range :InternalBehaviorElement_or_Service_or_Stakeholder ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( :InternalBehaviorElement :Service :Stakeholder :BusinessRole ) ] ;
     rdfs:subPropertyOf :structuralRelationship ;
     skos:definition "Says who or what is responsible for, performs, stores or runs something."@en, "誰が(何が)それを担当・実行・保管・稼働させるかを表す。"@ja ;
     skos:example "The 'Inventory' application component is assigned to the 'Stock Calculation' application function; the 'Booking API' is assigned to the 'Reservation Service'."@en, "アプリケーションコンポーネント「在庫管理」は機能「在庫計算」に割り当てられる。「予約API」は「予約サービス」に割り当てられる。"@ja .
@@ -327,6 +432,10 @@ skos:definition a owl:AnnotationProperty .
 
 [ a owl:AllDisjointClasses ; owl:members ( :ActiveStructureElement :PassiveStructureElement ) ] .
 
+[ a owl:AllDisjointClasses ; owl:members ( :BusinessActor :BusinessRole :BusinessCollaboration ) ] .
+
+[ a owl:AllDisjointClasses ; owl:members ( :BusinessObject :Representation ) ] .
+
 [ a owl:AllDisjointClasses ; owl:members ( :Grouping :Location ) ] .
 
 [ a owl:AllDisjointClasses ; owl:members ( :InternalActiveStructureElement :Interface ) ] .
@@ -336,5 +445,3 @@ skos:definition a owl:AnnotationProperty .
 [ a owl:AllDisjointClasses ; owl:members ( :Process :Function :Interaction ) ] .
 
 [ a owl:AllDisjointClasses ; owl:members ( :StructureElement :BehaviorElement :MotivationElement :CompositeElement ) ] .
-
-[ a owl:Class ; owl:unionOf ( :InternalBehaviorElement :Service ) ] .
